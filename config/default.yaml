@@ -1,0 +1,80 @@
+mode: production
+
+project:
+  service: Admin API
+
+database:
+  postgres:
+    username: test
+    password: test
+    db: test
+    host: 127.0.0.1
+    port: 5432
+    pool_size: 40
+    max_overflow: 10
+  redis:
+    host: redis
+    port: 15606
+    password: test
+
+server:
+  public_hosts:
+    - localhost
+    - 127.0.0.1
+    - preprod.example.com
+  user_api:
+    host: 0.0.0.0
+    port: 23000
+    workers: 2
+    url: http://localhost:23000
+  admin_api:
+    host: 0.0.0.0
+    port: 23002
+    workers: 2
+    url: http://localhost:23002
+  user_websocket:
+    host: 0.0.0.0
+    port: 23006
+    url: http://localhost:23006
+
+context:
+  user:
+    session:
+      maximum: 15
+      user_cookie:
+        name: session_id_user
+        path: /
+        domain: localhost
+        same_site: Lax
+        max_age: 5184000000
+      admin_cookie:
+        name: session_id
+        path: /
+        domain: localhost
+        same_site: Lax
+        max_age: 5184000000
+    confirm_email:
+      limits:
+        user_send_per_day: 5
+        ip_per_day: 30
+      send_interval_minutes: 5
+      code_lifetime_hours: 32
+      url: http://localhost:80/email-confirm
+    forgot_password:
+      limits:
+        user_send_per_day: 5
+        ip_per_day: 30
+      send_interval_minutes: 5
+      code_lifetime_hours: 32
+      url: http://localhost:80/auth/new-password
+
+static:
+  base_url: /static
+  paths:
+    base: ./static
+    ICON: ./icon
+    PHOTO: ./photo
+
+logger:
+  level: INFO
+  mode: production
